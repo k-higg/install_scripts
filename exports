@@ -1,0 +1,28 @@
+==> Caveats
+The mock ICD files have been installed in
+  /opt/homebrew/opt/vulkan-tools/lib/mock_icd
+You can use them with the Vulkan Loader by setting
+  export VK_ICD_FILENAMES=/opt/homebrew/opt/vulkan-tools/lib/mock_icd/VkICD_mock_icd.json
+==> Summary
+🍺  /opt/homebrew/Cellar/vulkan-tools/1.4.335.0: 34 files, 3.9MB
+==> Running `brew cleanup vulkan-tools`...
+==> Installing vulkan-validationlayers dependency: vulkan-utility-libraries
+==> Pouring vulkan-utility-libraries--1.4.335.0.arm64_tahoe.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/vulkan-utility-libraries/1.4.335.0: 21 files, 7.2MB
+==> Pouring vulkan-validationlayers--1.4.335.0.arm64_tahoe.bottle.tar.gz
+==> Caveats
+In order to use this layer in a Vulkan application, you may need to place it in the environment with
+  export VK_LAYER_PATH=/opt/homebrew/opt/vulkan-validationlayers/share/vulkan/explicit_layer.d
+==> Summary
+🍺  /opt/homebrew/Cellar/vulkan-validationlayers/1.4.335.0: 7 files, 22.1MB
+==> Running `brew cleanup vulkan-validationlayers`...
+==> Caveats
+==> vulkan-tools
+The mock ICD files have been installed in
+  /opt/homebrew/opt/vulkan-tools/lib/mock_icd
+You can use them with the Vulkan Loader by setting
+  export VK_ICD_FILENAMES=/opt/homebrew/opt/vulkan-tools/lib/mock_icd/VkICD_mock_icd.json
+==> vulkan-validationlayers
+In order to use this layer in a Vulkan application, you may need to place it in the environment with
+  export VK_LAYER_PATH=/opt/homebrew/opt/vulkan-validationlayers/share/vulkan/explicit_layer.d
+test@macos Desktop % 
