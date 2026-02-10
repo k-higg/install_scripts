@@ -62,7 +62,7 @@ eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 echo "Installing Nerd Fonts.."
 brew install --cask font-zed-mono-nerd-font
 brew install --cask font-jetbrains-mono-nerd-font
-brew install --cask -font-symbols-only-nerd-font
+brew install --cask font-symbols-only-nerd-font
 
 echo "Attempting to install formulae packages: ${FOMULAE_PKGS[@]}.."
 brew install ${FOMULAE_PKGS[@]}
