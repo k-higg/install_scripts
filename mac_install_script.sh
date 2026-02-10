@@ -19,6 +19,21 @@ declare -a FOMULAE_PKGS=(
     "wget"
 )
 
+declare -a CASKS_PKGS=(
+    "bartender"
+    "clion"
+    "discord"
+    "docker-desktop"
+    "ghostty"
+    "gimp"
+    "godot"
+    "keepassxc"
+    "parallels"
+    "reaper"
+    "tiled"
+    "twingate"
+    "zen"
+)
 
 DOT_FILES=""
 
@@ -44,8 +59,16 @@ echo >>/Users/${USER}/.zprofile
 echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >>/Users/${USER}/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 
+echo "Installing Nerd Fonts.."
+brew install --cask font-zed-mono-nerd-font
+brew install --cask font-jetbrains-mono-nerd-font
+brew install --cask -font-symbols-only-nerd-font
+
 echo "Attempting to install formulae packages: ${FOMULAE_PKGS[@]}.."
 brew install ${FOMULAE_PKGS[@]}
+
+echo "Attempting to install casks: ${CASKS_PKGS[@]}.."
+brew install ${CASKS_PKGS[@]}
 
 echo "Adding exports to PATH.."
 echo "export VK_ICD_FILENAMES=/opt/homebrew/opt/vulkan-tools/lib/mock_icd/VkICD_mock_icd.json" >>/Users/${USER}/.zprofile
