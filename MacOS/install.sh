@@ -21,6 +21,7 @@ declare -a FOMULAE_PKGS=(
 
 declare -a CASKS_PKGS=(
     "bartender"
+    "bitwarden"
     "clion"
     "discord"
     "docker-desktop"
@@ -53,10 +54,8 @@ else
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-USER=$(whoami)
 echo "Adding Homebrew to PATH.."
-echo >>/Users/${USER}/.zprofile
-echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >>/Users/${USER}/.zprofile
+echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >>~/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 
 echo "Installing Nerd Fonts.."
@@ -71,10 +70,12 @@ echo "Attempting to install casks: ${CASKS_PKGS[@]}.."
 brew install ${CASKS_PKGS[@]}
 
 echo "Adding exports to PATH.."
-echo "export VK_ICD_FILENAMES=/opt/homebrew/opt/vulkan-tools/lib/mock_icd/VkICD_mock_icd.json" >>/Users/${USER}/.zprofile
-echo "export VK_LAYER_PATH=/opt/homebrew/opt/vulkan-validationlayers/share/vulkan/explicit_layer.d" >>/Users/${USER}/.zprofile
-echo "export VK_ICD_FILENAMES=/opt/homebrew/opt/vulkan-tools/lib/mock_icd/VkICD_mock_icd.json" >>/Users/${USER}/.zprofile
-echo "export VK_LAYER_PATH=/opt/homebrew/opt/vulkan-validationlayers/share/vulkan/explicit_layer.d" >>/Users/${USER}/.zprofile
+echo 'export VK_DRIVER_FILES=/opt/homebrew/share/vulkan/icd.d/MoltenVK_icd.json' >>~/.zprofile
+echo 'export VK_LAYER_PATH=/opt/homebrew/share/vulkan/explicit_layer.d' >>~/.zprofile
+
+echo "export CPATH=/opt/homebrew/include" >>~/.zshrc
+echo "export LIBRARY_PATH=/opt/homebrew/lib" >>~/.zshrc
+echo "export FMT_PATH=/opt/homebrew/include/fmt/" >>~/.zshrc
 
 echo "Verifying that Vulkan was exported properly.."
 vulkaninfo --summary
