@@ -4,6 +4,8 @@ Open a termanal and copy and paste the following curl command (Select based on y
 
 ```
 curl -LO https://raw.githubusercontent.com/k-higg/install_scripts/refs/heads/main/MacOS/install.sh
+```
+```
 curl -LO https://raw.githubusercontent.com/k-higg/install_scripts/refs/heads/main/Arch/install.sh
 ```
 
