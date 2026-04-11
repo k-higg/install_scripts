@@ -78,3 +78,5 @@ echo "export VK_LAYER_PATH=/opt/homebrew/opt/vulkan-validationlayers/share/vulka
 
 echo "Verifying that Vulkan was exported properly.."
 vulkaninfo --summary
+
+# get dot files and move them to the correct directories
